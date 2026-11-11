@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const products = [
+  { id: 1, name: 'Laptop', price: 80000, quantity: 2, category: 'electronics' },
+  { id: 2, name: 'Mouse', price: 2500, quantity: 5, category: 'electronics' },
+  { id: 3, name: 'Keyboard', price: 4500, quantity: 3, category: 'electronics' },
+  { id: 4, name: 'Chair', price: 18000, quantity: 1, category: 'furniture' },
+  { id: 5, name: 'Desk', price: 25000, quantity: 2, category: 'furniture' }
+];
+
+const getProductTotal = (product) => {
+  return product ? product.price * product.quantity : 0;
+};
+
+const getTotalInventoryValue = (productsList) => {
+  return productsList.reduce((total, product) => total + getProductTotal(product), 0);
+};
+
+const getMostExpensiveProduct = (productsList) => {
+  if (productsList.length === 0) return null;
+  return productsList.reduce((max, product) => product.price > max.price ? product : max, productsList[0]);
+};
+
+const filterByCategory = (productsList, category) => {
+  return productsList.filter(product => product.category === category);
+};
+
+const findProduct = (productsList, id) => {
+  return productsList.find(product => product.id === id);
+};
+
+const getAvailableProducts = (productsList) => {
+  return productsList.filter(product => product.quantity > 0);
+};
+
+
+const getCategoryStatistics = (productsList) => {
+  return productsList.reduce((stats, product) => {
+    if (!stats[product.category]) {
+      stats[product.category] = { count: 0, totalValue: 0 };
+    }
+    stats[product.category].count += 1;
+    stats[product.category].totalValue += getProductTotal(product);
+    return stats;
+  }, {});
+};
+
+const updateProductQuantity = (productsList, id, newQuantity) => {
+  return productsList.map(product => 
+    product.id === id ? { ...product, quantity: newQuantity } : product
+  );
+};
+
+const sortProductsByPrice = (productsList, order = 'asc') => {
+  return [...productsList].sort((a, b) => {
+    return order === 'asc' ? a.price - b.price : b.price - a.price;
+  });
+};
+
+
+console.log("=== ОТЧЁТ ПО КАТАЛОГУ ТОВАРОВ ===");
+
+console.log("\n1. Стоимость конкретного товара (Laptop):");
+console.log(`${products[0].name}: ${getProductTotal(products[0])} руб.`);
+
+console.log("\n2. Общая стоимость всего каталога:");
+console.log(`${getTotalInventoryValue(products)} руб.`);
+
+console.log("\n3. Самый дорогой товар:");
+const expensive = getMostExpensiveProduct(products);
+console.log(`${expensive.name} (${expensive.price} руб./шт.)`);
+
+console.log("\n4. Фильтр по категории 'furniture':");
+console.table(filterByCategory(products, 'furniture'));
+
+console.log("\n5. Поиск товара с id: 3:");
+console.log(findProduct(products, 3));
+
+console.log("\n6. Доступные товары (quantity > 0):");
+console.table(getAvailableProducts(products));
+
+console.log("\n=== ДОПОЛНИТЕЛЬНАЯ ЧАСТЬ ===");
+
+console.log("\n1. Статистика по категориям:");
+console.log(getCategoryStatistics(products));
+
+console.log("\n2. Обновление количества (увеличим Mouse с id:2 до 10 шт.):");
+const updatedProducts = updateProductQuantity(products, 2, 10);
+console.log("Старое количество:", findProduct(products, 2).quantity);
+console.log("Новое количество в новом массиве:", findProduct(updatedProducts, 2).quantity);
+
+console.log("\n3. Сортировка каталога по цене (по возрастанию):");
+console.table(sortProductsByPrice(products, 'asc'));
+
+console.log("\nПроверка иммутабельности исходного массива (id:2 должен быть 5):");
+console.log("Исходный массив не изменился:", products[1].quantity === 5 ? "Да ✅" : "Нет ❌");
+
+    </script>
+</body>
+</html>
