@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог товаров (Безопасный импорт)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    textarea { width: 100%; height: 180px; font-family: monospace; padding: 0.5rem; box-sizing: border-box; }
+    .controls, .presets { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.75rem 0; }
+    button { padding: 0.5rem 1rem; cursor: pointer; }
+    button.danger { background: #fee2e2; border: 1px solid #ef4444; color: #991b1b; }
+    .status { padding: 0.75rem; border-radius: 6px; margin: 1rem 0; display: none; }
+    .status.success { display: block; background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+    .status.error { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+    .status ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #ddd; padding: 0.5rem; text-align: left; }
+    th { background: #f4f4f5; }
+  </style>
+</head>
+<body>
+  <h1>Импорт и хранение каталога товаров</h1>
+
+  <div>
+    <strong>Тестовые наборы (подставить в поле):</strong>
+    <div class="presets" id="presets"></div>
+  </div>
+
+  <label for="json-input"><strong>Входные данные (JSON):</strong></label>
+  <textarea id="json-input" placeholder='[{"id": 1, "name": "Ноутбук", "price": 75000, "available": true}]'></textarea>
+
+  <div class="controls">
+    <button id="btn-import">Импортировать и сохранить</button>
+    <button id="btn-reset" class="danger">Сбросить хранилище и очистить каталог</button>
+  </div>
+
+  <div id="status-box" class="status" role="alert"></div>
+
+  <h2>Проверенный каталог (<span id="count">0</span>)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Категория</th>
+        <th>Цена</th>
+        <th>Наличие</th>
+      </tr>
+    </thead>
+    <tbody id="catalog-body"></tbody>
+  </table>
+
+  <script src="app.ts"></script>
+</body>
+</html>
