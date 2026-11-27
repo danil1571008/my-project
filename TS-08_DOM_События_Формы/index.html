@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог товаров (TypeScript)</title>
+
+</head>
+<body>
+    <style>
+        * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #f4f6f8;
+  color: #1f2937;
+  line-height: 1.5;
+  padding: 2rem 1rem;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.card {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+h1, h2 {
+  margin-bottom: 1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.checkbox-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+label {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  padding: 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: 0.9rem;
+  min-height: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.summary {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.product-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.product-item {
+  background: #ffffff;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid #d1d5db;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.product-item.is-featured {
+  border-left-color: #f59e0b;
+  background-color: #fffbeb;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.product-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.product-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.badge-featured {
+  background-color: #fef3c7;
+  color: #b45309;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid #f59e0b;
+}
+
+.product-meta {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.delete-btn {
+  background-color: #ef4444;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.delete-btn:hover {
+  background-color: #dc2626;
+}
+
+    </style>
+  <main class="container">
+    <h1>Управление каталогом</h1>
+
+    <form id="product-form" class="card" novalidate>
+      <h2>Добавить товар</h2>
+      
+      <div class="form-group">
+        <label for="product-name">Название товара *</label>
+        <input type="text" id="product-name" name="name" placeholder="Например, Беспроводная мышь" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="product-category">Категория *</label>
+          <select id="product-category" name="category" required>
+            <option value="Электроника">Электроника</option>
+            <option value="Одежда">Одежда</option>
+            <option value="Книги">Книги</option>
+            <option value="Дом и сад">Дом и сад</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="product-price">Цена (₽) *</label>
+          <input type="number" id="product-price" name="price" step="0.01" min="0.01" placeholder="1500" required>
+        </div>
+
+        <div class="form-group">
+          <label for="product-quantity">Количество *</label>
+          <input type="number" id="product-quantity" name="quantity" step="1" min="1" value="1" required>
+        </div>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <input type="checkbox" id="product-featured" name="featured">
+        <label for="product-featured">Рекомендуемый товар</label>
+      </div>
+
+      <p id="form-error" class="error-message" aria-live="polite"></p>
+
+      <button type="submit" id="submit-btn" disabled>Добавить в каталог</button>
+    </form>
+
+    <section class="controls card">
+      <div class="filter-group">
+        <label for="category-filter">Фильтр по категории:</label>
+        <select id="category-filter">
+          <option value="all">Все категории</option>
+          <option value="Электроника">Электроника</option>
+          <option value="Одежда">Одежда</option>
+          <option value="Книги">Книги</option>
+          <option value="Дом и сад">Дом и сад</option>
+        </select>
+      </div>
+
+      <div class="summary">
+        <span>Позиций в списке: <strong id="total-count">0</strong></span>
+        <span>Общая стоимость: <strong id="total-cost">0.00 ₽</strong></span>
+      </div>
+    </section>
+
+    <section>
+      <ul id="product-list" class="product-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
